@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Ishant FX — Creative Designer & Video Editor. A selection of creative work, visual experiments and design projects.">
+  <title>ishant.fx — Creative Designer & Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0a;
+      --panel: #121210;
+      --panel-2: #181815;
+      --text: #f3f0e9;
+      --muted: #a7a197;
+      --gold: #c9ad78;
+      --gold-light: #e2cca1;
+      --line: rgba(226, 204, 161, .17);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 78% 8%, rgba(201,173,120,.09), transparent 30%),
+        radial-gradient(ellipse at 0% 50%, rgba(201,173,120,.035), transparent 32%),
+        var(--bg);
+      font-family: var(--sans); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(11,11,10,.82); border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 700; letter-spacing: -.06em; font-size: 1.25rem; }
+    .brand span { color: var(--gold); }
+    .navlinks { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover, .text-link:hover { color: var(--gold-light); }
+    .nav-cta { border: 1px solid var(--line); padding: 10px 16px; border-radius: 2px; color: var(--gold-light); }
+    .menu-btn { display: none; color: var(--text); background: none; border: 1px solid var(--line); padding: 8px 11px; }
+    .hero { min-height: 690px; display: grid; align-items: center; padding: 100px 0 110px; position: relative; }
+    .hero:after {
+      content: ""; position: absolute; width: 410px; height: 410px; right: 5%; top: 18%;
+      border: 1px solid rgba(201,173,120,.12); border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(201,173,120,.018), 0 0 0 84px rgba(201,173,120,.012);
+      pointer-events: none;
+    }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font-size: .7rem; font-weight: 600; }
+    h1 { font: 500 clamp(3.5rem, 8vw, 7.3rem)/.98 var(--serif); letter-spacing: -.055em; max-width: 850px; margin: 28px 0; position: relative; z-index: 1; }
+    h1 em { color: var(--gold-light); font-weight: 500; }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 1.05rem; margin: 0 0 34px; position: relative; z-index: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; position: relative; z-index: 1; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 21px; font-size: .88rem; border: 1px solid var(--gold); transition: .25s ease; }
+    .btn.primary { background: var(--gold); color: #14120e; font-weight: 700; }
+    .btn.primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn.secondary { color: var(--gold-light); border-color: var(--line); }
+    .btn.secondary:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .hero-note { position: absolute; bottom: 38px; right: 0; color: #77736b; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    section { padding: 105px 0; border-top: 1px solid rgba(255,255,255,.06); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 48px; }
+    h2 { font: 500 clamp(2.4rem, 5vw, 4rem)/1.05 var(--serif); letter-spacing: -.04em; margin: 13px 0 0; }
+    .section-intro { max-width: 390px; color: var(--muted); margin: 0; font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-copy { color: var(--muted); max-width: 620px; font-size: 1.04rem; }
+    .about-copy strong { color: var(--text); font-weight: 500; }
+    .about-card { border: 1px solid var(--line); padding: 28px; background: linear-gradient(145deg, rgba(201,173,120,.07), transparent 65%); }
+    .about-card .big-mark { font: 500 4.5rem/1 var(--serif); color: var(--gold); }
+    .about-card p { color: var(--muted); margin-bottom: 0; font-size: .9rem; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill { border: 1px solid var(--line); padding: 21px; background: rgba(255,255,255,.015); min-height: 110px; }
+    .skill small { color: var(--gold); letter-spacing: .13em; font-size: .65rem; }
+    .skill h3 { margin: 12px 0 0; font-size: .98rem; font-weight: 500; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project { border: 1px solid var(--line); background: var(--panel); overflow: hidden; transition: transform .3s, border-color .3s; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(201,173,120,.55); }
+    .project-art { min-height: 245px; display: grid; place-items: center; padding: 30px; position: relative; overflow: hidden; background: #171612; }
+    .project-art:before, .project-art:after { content: ""; position: absolute; border: 1px solid rgba(226,204,161,.22); border-radius: 50%; width: 230px; height: 230px; }
+    .project-art:after { width: 310px; height: 310px; }
+    .art-label { z-index: 1; font: 500 clamp(2rem, 5vw, 3.5rem)/1 var(--serif); color: var(--gold-light); text-align: center; letter-spacing: -.04em; }
+    .art-label small { display: block; margin-top: 12px; font: 600 .58rem var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+    .project-info { padding: 22px 24px 25px; }
+    .project-meta { color: var(--gold); text-transform: uppercase; letter-spacing: .15em; font-size: .64rem; }
+    .project-info h3 { margin: 8px 0 6px; font: 500 1.5rem var(--serif); }
+    .project-info p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .contact-box { border: 1px solid var(--line); padding: clamp(30px, 6vw, 70px); display: flex; align-items: end; justify-content: space-between; gap: 35px; background: linear-gradient(120deg, rgba(201,173,120,.08), transparent 70%); }
+    .contact-box p { max-width: 440px; color: var(--muted); }
+    footer { padding: 30px 0; color: #77736b; font-size: .76rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.06); padding-top: 24px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      nav { min-height: 68px; }
+      .menu-btn { display: block; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 24px 24px; background: #10100e; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .navlinks.open { display: flex; }
+      .hero { min-height: 610px; padding: 85px 0 100px; }
+      .hero:after { width: 220px; height: 220px; right: -75px; top: 16%; }
+      .hero-note { left: 0; right: auto; bottom: 28px; }
+      section { padding: 76px 0; }
+      .section-head { display: block; margin-bottom: 32px; }
+      .section-intro { margin-top: 18px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: 1fr; }
+      .project-art { min-height: 215px; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">ishant<span>.</span>fx</a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+        <div class="navlinks" id="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Selected work</a>
+          <a class="nav-cta" href="#contact">Let's talk ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border:0">
+      <div class="wrap">
+        <div class="eyebrow">Creative Designer &amp; Video Editor</div>
+        <h1>Ideas shaped<br>into <em>visual stories.</em></h1>
+        <p class="hero-copy">I'm Ishant — a creative designer and video editor focused on thoughtful visuals, clean compositions and content that leaves an impression.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work&nbsp; ↗</a>
+          <a class="btn secondary" href="#about">A little about me</a>
+        </div>
+        <div class="hero-note">Independent creative · Available for select projects</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">01 / About</div><h2>Creative by nature.<br>Curious by default.</h2></div>
+          <p class="section-intro">A little introduction to the person behind the work.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-copy">
+            <p>I'm <strong>Ishant</strong>, also known as <strong>ishant.fx</strong>. I enjoy bringing ideas to life through design and video editing — from shaping a visual identity to refining the small details that make a piece feel complete.</p>
+            <p>This portfolio is a home for selected experiments, personal projects and creative work. I'm always learning, exploring new techniques and looking for better ways to communicate visually.</p>
+            <p><strong>My approach:</strong> keep it intentional, make the details matter, and let the work speak.</p>
+          </div>
+          <div class="about-card">
+            <div class="big-mark">i.</div>
+            <p>Independent creative focused on visual design, editing and digital storytelling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">02 / Capabilities</div><h2>What I work with.</h2></div>
+          <p class="section-intro">A growing set of creative skills. Add or remove items to reflect what you can confidently do.</p>
+        </div>
+        <div class="skills reveal">
+          <div class="skill"><small>01</small><h3>Graphic Design</h3></div>
+          <div class="skill"><small>02</small><h3>Video Editing</h3></div>
+          <div class="skill"><small>03</small><h3>Visual Storytelling</h3></div>
+          <div class="skill"><small>04</small><h3>Branding &amp; Layout</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">03 / Portfolio</div><h2>Selected work.</h2></div>
+          <p class="section-intro">A few featured-project slots. Replace these sample cards with your real work before publishing.</p>
+        </div>
+        <div class="projects reveal">
+          <article class="project">
+            <div class="project-art"><div class="art-label">01 / Visuals<small>Replace with your project image</small></div></div>
+            <div class="project-info"><div class="project-meta">Graphic design · Personal project</div><h3>Visual Identity Study</h3><p>A short description of the design idea, your role and the tools you used.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-art" style="background:#141411"><div class="art-label">02 / Motion<small>Replace with your project image</small></div></div>
+            <div class="project-info"><div class="project-meta">Video editing · Personal project</div><h3>Motion &amp; Editing Experiment</h3><p>Describe the edit, its creative direction and what you contributed.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-art" style="background:#191713"><div class="art-label">03 / Identity<small>Replace with your project image</small></div></div>
+            <div class="project-info"><div class="project-meta">Branding · Personal project</div><h3>Brand &amp; Logo Concept</h3><p>Explain the brief, the visual choices and the final outcome.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-art" style="background:#111310"><div class="art-label">04 / Create<small>Replace with your project image</small></div></div>
+            <div class="project-info"><div class="project-meta">Creative work · Personal project</div><h3>Another Creative Piece</h3><p>Add a fourth project only when you have a strong example to show.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div><div class="eyebrow">04 / Contact</div><h2>Have an idea?<br><em style="color:var(--gold-light)">Let's create.</em></h2><p>For creative conversations or project enquiries, reach out using the contact link below.</p></div>
+          <!-- Replace the placeholder email address before publishing. -->
+          <a class="btn primary" href="mailto:your-email@example.com?subject=Creative%20enquiry">Email me&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> ishant.fx. All rights reserved.</span>
+      <span>Designed with intention.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
